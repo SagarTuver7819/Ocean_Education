@@ -278,3 +278,15 @@ body.sb-collapsed .nav-link:hover:after{content:attr(title);position:absolute;le
 .rc{position:relative;padding-bottom:4px}
 .mt-30{margin-top:30px !important}.mt-60{margin-top:60px !important}
 @media print{.receipt-page{padding:0}}
+
+/* ===== Nunito weights (Nunito looks light at 400) ===== */
+body{font-weight:600;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.topbar-title h1,.card-head h3{font-weight:800}
+label,.nav-link,.btn,.badge,.alert{font-weight:700}
+.table th,.nav-group,.section-title,.stat .lbl{font-weight:800}
+.table td{font-weight:600}
+.fw,.stat .num,.summary-box b,.kv dd,.who strong,.brand strong{font-weight:800}
+.input,select.input,textarea.input{font-weight:600}
+.input::placeholder{font-weight:500}
+small,.hint,.crumb{font-weight:600}
+.toast .tb b{font-weight:800}.toast .tb span{font-weight:600}

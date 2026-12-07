@@ -72,3 +72,5 @@
 .role-pick.single .role{display:flex;align-items:center;gap:12px}
 .role-pick.single .ri{margin-bottom:0}
 .role-pick.single .dot{top:50%;transform:translateY(-50%);right:14px}
+.role b{font-weight:800}
+.item span{font-weight:800}
