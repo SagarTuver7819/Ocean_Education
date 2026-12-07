@@ -1,0 +1,70 @@
+/* ===== Login page (reference style + education conveyor) ===== */
+.login-page{min-height:100vh;overflow:hidden;position:relative}
+.glow{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+.glow.g1{width:520px;height:520px;left:-160px;top:-120px;background:rgba(255,190,120,.35)}
+.glow.g2{width:560px;height:560px;right:-180px;bottom:40px;background:rgba(255,200,140,.28)}
+.fl{position:fixed;font-size:44px;color:rgba(247,148,29,.16);z-index:0;animation:floaty 7s ease-in-out infinite}
+.fl.s{font-size:30px;color:rgba(31,42,68,.08);animation-duration:9s}
+.fl.big{font-size:150px;color:rgba(247,148,29,.12)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+
+.login-wrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;padding:4vh 16px 190px}
+.login-page .auth-card{max-width:400px;padding:26px 26px 18px;box-shadow:0 24px 60px rgba(31,42,68,.12)}
+.login-page .auth-card .logo{width:76px;height:76px;margin:4px auto}
+.login-page .auth-card form{margin-top:16px}
+.login-page .auth-card h2{font-size:18px}
+.copy{margin-top:14px;font-size:12px;color:var(--muted)}
+
+.role-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.role{position:relative;display:block;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fafafa;cursor:pointer;transition:.15s}
+.role input{position:absolute;opacity:0}
+.role .ri{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#eef0f4;color:var(--muted);margin-bottom:8px}
+.role b{display:block;font-size:13px;color:var(--ink)}
+.role small{font-size:10.5px}
+.role .dot{position:absolute;top:10px;right:10px;width:14px;height:14px;border-radius:50%;border:2px solid #cfd4dc}
+.role:has(input:checked){border-color:var(--primary);background:#fffaf2;box-shadow:0 0 0 3px rgba(247,148,29,.12)}
+.role:has(input:checked) .ri{background:var(--primary);color:#fff}
+.role:has(input:checked) .dot{border-color:var(--primary);background:radial-gradient(var(--primary) 40%,#fff 45%)}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);cursor:pointer;font-size:16px}
+.eye i{position:static;transform:none}
+
+/* ---- scene ---- */
+.scene{position:fixed;left:0;right:0;bottom:0;height:150px;z-index:1;pointer-events:none}
+.belt{position:absolute;left:14%;right:8%;bottom:34px;height:10px;border-radius:10px;background:#3b4252;overflow:hidden}
+.belt .ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#555e70 0 3px,transparent 3px 40px);animation:belt 1s linear infinite}
+.belt:after{content:'';position:absolute;inset:auto 0 -12px 0}
+@keyframes belt{to{background-position:40px 0}}
+.scene:before{content:'';position:absolute;left:14%;right:8%;bottom:20px;height:14px;
+  background:repeating-linear-gradient(90deg,#9aa1ae 0 2px,transparent 2px 60px)}
+
+.desk{position:absolute;left:5%;bottom:30px;width:110px;height:70px}
+.desk:before{content:'';position:absolute;left:0;right:0;top:34px;height:8px;background:#3b4252;border-radius:3px}
+.desk .leg{position:absolute;top:42px;width:7px;height:36px;background:#4b5466}.desk .l{left:10px}.desk .r{right:10px}
+.desk .screen{position:absolute;left:18px;top:-8px;width:62px;height:40px;border-radius:5px;background:#1f2a44;border:4px solid #1f2a44;display:grid;place-items:center;color:#fff;font-size:18px;
+  background-image:linear-gradient(135deg,#1e8a4c,#16a34a)}
+.desk .paper-sheet{position:absolute;right:-10px;top:4px;width:22px;height:28px;background:#fff;border:1px solid #d9dce3;border-radius:3px;transform:rotate(10deg)}
+.desk .lamp{position:absolute;right:-4px;top:-14px;width:18px;height:18px;border-radius:50%;background:#ffc46b;box-shadow:0 0 22px 8px rgba(255,170,60,.45)}
+
+.items{position:absolute;left:14%;right:8%;bottom:46px;height:80px}
+.item{position:absolute;left:0;bottom:0;text-align:center;animation:move 18s linear infinite;animation-delay:var(--d)}
+.item span{display:inline-block;margin-top:4px;padding:2px 10px;border:2px solid var(--primary);border-radius:20px;background:#fff;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:var(--ink)}
+.card-i{width:30px;height:38px;margin:0 auto;border-radius:5px;display:grid;place-items:center;font-size:16px;background:#fff;border:1px solid #e3e6ec;box-shadow:0 3px 8px rgba(0,0,0,.06)}
+.ci-doc{color:var(--primary)} .ci-id{background:#eef1f6;color:#1f2a44} .ci-book{background:var(--primary);color:#fff}
+.ci-exam{background:#1f2a44;color:#ffcd7d} .ci-res{color:#d4a017} .ci-fee{background:#16a34a;color:#fff}
+@keyframes move{0%{transform:translateX(0);opacity:0}4%{opacity:1}92%{opacity:1}100%{transform:translateX(calc(84vw - 120px));opacity:0}}
+
+.gate{position:absolute;left:68%;bottom:40px;width:56px;height:88px;border:5px solid #3b4252;border-bottom:0;border-radius:18px 18px 0 0}
+.gtag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;font-size:10px;font-weight:700;padding:2px 9px;border-radius:12px}
+.gtag:after{content:'';position:absolute;right:-12px;top:4px;width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 8px #22c55e}
+.scan{position:absolute;left:0;right:0;height:3px;background:#22c55e;box-shadow:0 0 10px #22c55e;animation:scan 1.8s ease-in-out infinite}
+@keyframes scan{0%,100%{top:18px}50%{top:70px}}
+
+.receipt-stack{position:absolute;right:9%;bottom:30px;text-align:center}
+.receipt-stack .rs{width:34px;height:44px;background:#fff;border:1px solid #d9dce3;border-radius:4px;display:grid;place-items:center;color:var(--muted);box-shadow:3px 3px 0 #eef0f4}
+.paid{display:inline-block;margin-top:-8px;position:relative;background:#16a34a;color:#fff;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:10px}
+.done-badge{position:absolute;right:2.5%;bottom:40px;background:linear-gradient(135deg,#ffab3d,var(--primary));color:#fff;font-weight:700;font-size:13px;line-height:1.1;text-align:center;padding:10px 12px;border-radius:10px;box-shadow:0 8px 20px rgba(247,148,29,.35);animation:pulse 2.4s ease-in-out infinite}
+.done-badge small{color:#fff;font-size:10px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+@media (max-height:760px){.login-wrap{padding-top:2vh}.scene{transform:scale(.85);transform-origin:bottom}}
+@media (max-width:700px){.fl,.gate,.desk,.done-badge,.receipt-stack{display:none}.items{left:4%;right:4%}.belt{left:4%;right:4%}}

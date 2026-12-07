@@ -1,0 +1,5 @@
+# Only images can be served from uploads; no scripts run here
+<FilesMatch "\.(php|phtml|php\d|phar|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI

@@ -1,0 +1,121 @@
+-- Ocean_Education database schema (MySQL / MariaDB)
+CREATE DATABASE IF NOT EXISTS ocean_education CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ocean_education;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  role VARCHAR(20) NOT NULL DEFAULT 'admin',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS company (
+  id INT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  tagline VARCHAR(200) DEFAULT NULL,
+  logo VARCHAR(255) DEFAULT NULL,
+  address VARCHAR(255) DEFAULT NULL,
+  city VARCHAR(80) DEFAULT NULL,
+  state VARCHAR(80) DEFAULT NULL,
+  pincode VARCHAR(10) DEFAULT NULL,
+  phone VARCHAR(50) DEFAULT NULL,
+  email VARCHAR(100) DEFAULT NULL,
+  website VARCHAR(100) DEFAULT NULL,
+  reg_no VARCHAR(80) DEFAULT NULL,
+  gst_no VARCHAR(30) DEFAULT NULL,
+  principal_name VARCHAR(100) DEFAULT NULL,
+  academic_year VARCHAR(20) DEFAULT NULL,
+  receipt_prefix VARCHAR(20) DEFAULT 'OE',
+  letterhead_footer VARCHAR(255) DEFAULT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS standards (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(50) NOT NULL,
+  section VARCHAR(20) DEFAULT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  status TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS fee_heads (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0,
+  status TINYINT(1) NOT NULL DEFAULT 1
+) ENGINE=InnoDB;
+
+-- Fee set per standard (one amount per fee head)
+CREATE TABLE IF NOT EXISTS standard_fees (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  standard_id INT NOT NULL,
+  fee_head_id INT NOT NULL,
+  amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_std_head (standard_id, fee_head_id),
+  FOREIGN KEY (standard_id) REFERENCES standards(id) ON DELETE CASCADE,
+  FOREIGN KEY (fee_head_id) REFERENCES fee_heads(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  admission_no VARCHAR(30) NOT NULL UNIQUE,
+  first_name VARCHAR(60) NOT NULL,
+  middle_name VARCHAR(60) DEFAULT NULL,
+  last_name VARCHAR(60) DEFAULT NULL,
+  gender VARCHAR(10) DEFAULT NULL,
+  dob DATE DEFAULT NULL,
+  standard_id INT DEFAULT NULL,
+  roll_no VARCHAR(20) DEFAULT NULL,
+  admission_date DATE DEFAULT NULL,
+  father_name VARCHAR(100) DEFAULT NULL,
+  mother_name VARCHAR(100) DEFAULT NULL,
+  mobile VARCHAR(20) DEFAULT NULL,
+  alt_mobile VARCHAR(20) DEFAULT NULL,
+  email VARCHAR(100) DEFAULT NULL,
+  address VARCHAR(255) DEFAULT NULL,
+  city VARCHAR(80) DEFAULT NULL,
+  blood_group VARCHAR(5) DEFAULT NULL,
+  aadhar_no VARCHAR(20) DEFAULT NULL,
+  photo VARCHAR(255) DEFAULT NULL,
+  status TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (standard_id) REFERENCES standards(id) ON DELETE SET NULL
+) ENGINE=InnoDB;
+
+-- Fees assigned to a student (copied from the standard, concession editable)
+CREATE TABLE IF NOT EXISTS student_fees (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  fee_head_id INT NOT NULL,
+  amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+  concession DECIMAL(10,2) NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_stu_head (student_id, fee_head_id),
+  FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+  FOREIGN KEY (fee_head_id) REFERENCES fee_heads(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS payments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  receipt_no VARCHAR(40) DEFAULT NULL,
+  student_id INT NOT NULL,
+  payment_date DATE NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  mode VARCHAR(20) NOT NULL DEFAULT 'Cash',
+  reference VARCHAR(100) DEFAULT NULL,
+  remarks VARCHAR(255) DEFAULT NULL,
+  created_by INT DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS payment_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  payment_id INT NOT NULL,
+  fee_head_id INT NOT NULL,
+  amount DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (payment_id) REFERENCES payments(id) ON DELETE CASCADE,
+  FOREIGN KEY (fee_head_id) REFERENCES fee_heads(id) ON DELETE RESTRICT
+) ENGINE=InnoDB;
