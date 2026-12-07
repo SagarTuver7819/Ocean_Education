@@ -68,3 +68,7 @@
 
 @media (max-height:760px){.login-wrap{padding-top:2vh}.scene{transform:scale(.85);transform-origin:bottom}}
 @media (max-width:700px){.fl,.gate,.desk,.done-badge,.receipt-stack{display:none}.items{left:4%;right:4%}.belt{left:4%;right:4%}}
+.role-pick.single{grid-template-columns:1fr}
+.role-pick.single .role{display:flex;align-items:center;gap:12px}
+.role-pick.single .ri{margin-bottom:0}
+.role-pick.single .dot{top:50%;transform:translateY(-50%);right:14px}

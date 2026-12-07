@@ -52,11 +52,9 @@ $co = company();
       <form method="post" autocomplete="off">
         <?= csrf() ?>
         <label>Login as</label>
-        <div class="role-pick">
+        <div class="role-pick single">
           <label class="role"><input type="radio" name="role" value="admin" checked>
-            <span class="ri"><i class="bi bi-shield-check"></i></span><b>Admin Login</b><small>Principal &amp; office</small><span class="dot"></span></label>
-          <label class="role"><input type="radio" name="role" value="staff">
-            <span class="ri"><i class="bi bi-person-workspace"></i></span><b>Staff Login</b><small>Accounts &amp; teachers</small><span class="dot"></span></label>
+            <span class="ri"><i class="bi bi-shield-check"></i></span><div><b>Admin Login</b><small>Principal, office &amp; accounts</small></div><span class="dot"></span></label>
         </div>
         <div class="field">
           <label>Username</label>
