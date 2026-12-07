@@ -35,7 +35,7 @@ require __DIR__ . '/includes/header.php';
   <div class="card span-2">
     <div class="card-head">
       <h3><i class="bi bi-cash-stack"></i> Set Fees for Standard</h3>
-      <form method="get"><select class="input" name="standard_id" onchange="this.form.submit()" style="min-width:220px">
+      <form method="get"><select class="input minw-220px" name="standard_id" onchange="this.form.submit()">
         <option value="">— Select Standard —</option>
         <?php foreach ($standards as $s): ?><option value="<?= $s['id'] ?>" <?= $sid == $s['id'] ? 'selected' : '' ?>><?= e(std_label($s['name'], $s['section'])) ?></option><?php endforeach; ?>
       </select></form>
@@ -46,7 +46,7 @@ require __DIR__ . '/includes/header.php';
     <form method="post">
       <?= csrf() ?><input type="hidden" name="standard_id" value="<?= $sid ?>">
       <table class="table">
-        <thead><tr><th>#</th><th>Fee Head</th><th style="width:220px">Amount (₹ / year)</th></tr></thead>
+        <thead><tr><th>#</th><th>Fee Head</th><th class="w-220px">Amount (₹ / year)</th></tr></thead>
         <tbody>
         <?php foreach ($heads as $i => $h): ?>
           <tr><td><?= $i + 1 ?></td><td class="fw"><?= e($h['name']) ?></td>
@@ -55,8 +55,8 @@ require __DIR__ . '/includes/header.php';
         </tbody>
         <tfoot><tr><td></td><td>Total Yearly Fee</td><td class="text-right" id="feeTotal">₹ 0.00</td></tr></tfoot>
       </table>
-      <div class="card-body row-flex" style="justify-content:space-between">
-        <label style="margin:0;font-weight:400"><input type="checkbox" name="apply_existing" checked> Also update fees of existing students in this standard</label>
+      <div class="card-body row-flex jc-space-between">
+        <label class="m-0 fw-400"><input type="checkbox" name="apply_existing" checked> Also update fees of existing students in this standard</label>
         <button class="btn btn-primary"><i class="bi bi-check2-circle"></i> Save Fee Structure</button>
       </div>
     </form>

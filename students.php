@@ -32,10 +32,10 @@ require __DIR__ . '/includes/header.php';
   <div class="card-head">
     <h3><i class="bi bi-people"></i> Student List <span class="badge b-orange"><?= count($list) ?></span></h3>
     <form class="row-flex" method="get">
-      <input class="input" name="q" value="<?= e($search) ?>" placeholder="Name / Adm No / Mobile" style="width:220px">
-      <select class="input" name="standard_id" style="width:170px"><option value="">All Standards</option>
+      <input name="q" value="<?= e($search) ?>" placeholder="Name / Adm No / Mobile" class="input w-220px">
+      <select class="input w-170px" name="standard_id"><option value="">All Standards</option>
         <?php foreach ($standards as $s): ?><option value="<?= $s['id'] ?>" <?= $std == $s['id'] ? 'selected' : '' ?>><?= e(std_label($s['name'], $s['section'])) ?></option><?php endforeach; ?></select>
-      <select class="input" name="status" style="width:130px">
+      <select class="input w-130px" name="status">
         <option value="1" <?= $status === '1' ? 'selected' : '' ?>>Active</option><option value="0" <?= $status === '0' ? 'selected' : '' ?>>Inactive</option><option value="" <?= $status === '' ? 'selected' : '' ?>>All</option></select>
       <button class="btn btn-light"><i class="bi bi-funnel"></i> Filter</button>
       <a href="student_form.php" class="btn btn-primary"><i class="bi bi-person-plus"></i> Add Student</a>

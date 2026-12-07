@@ -19,9 +19,9 @@ require __DIR__ . '/includes/header.php';
   <div class="card-head">
     <h3><i class="bi bi-hourglass-split"></i> Students with Pending Fees <span class="badge b-red"><?= count($list) ?></span> &nbsp; <span class="text-red"><?= money($totalDue) ?></span></h3>
     <form class="row-flex no-print" method="get">
-      <select class="input" name="standard_id" onchange="this.form.submit()" style="width:190px"><option value="">All Standards</option>
+      <select class="input w-190px" name="standard_id" onchange="this.form.submit()"><option value="">All Standards</option>
         <?php foreach ($standards as $s): ?><option value="<?= $s['id'] ?>" <?= $std == $s['id'] ? 'selected' : '' ?>><?= e(std_label($s['name'], $s['section'])) ?></option><?php endforeach; ?></select>
-      <input class="input" placeholder="Search..." data-filter="#dueTable" style="width:180px">
+      <input class="input w-180px" placeholder="Search..." data-filter="#dueTable">
       <button type="button" class="btn btn-light" onclick="window.print()"><i class="bi bi-printer"></i></button>
     </form>
   </div>
@@ -35,7 +35,7 @@ require __DIR__ . '/includes/header.php';
         <td><?= e($r['father_name'] ?: '-') ?><br><small><?= e($r['mobile'] ?: '') ?></small></td>
         <td class="text-right"><?= money($r['net_fee']) ?></td>
         <td class="text-right text-green"><?= money($r['paid']) ?></td>
-        <td><div class="progress" title="<?= $pct ?>%"><span style="width:<?= $pct ?>%"></span></div><small><?= $pct ?>%</small></td>
+        <td><div class="progress" title="<?= $pct ?>%"><span data-w="<?= $pct ?>"></span></div><small><?= $pct ?>%</small></td>
         <td class="text-right text-red fw"><?= money($due) ?></td>
         <td class="no-print"><a class="btn btn-primary btn-xs" href="fee_collect.php?student_id=<?= $r['id'] ?>"><i class="bi bi-wallet2"></i> Collect</a></td></tr>
     <?php endforeach; ?>

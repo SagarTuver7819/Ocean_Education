@@ -50,9 +50,9 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="card">
   <div class="card-body row-flex">
-    <strong style="color:var(--ink)"><i class="bi bi-search" style="color:var(--primary)"></i> Find Student</strong>
-    <form method="get" style="flex:1;min-width:260px" class="row-flex">
-      <input class="input" list="stuList" id="stuSearch" placeholder="Type name, admission no. or mobile…" style="flex:1" autocomplete="off">
+    <strong class="c-ink"><i class="bi bi-search c-primary"></i> Find Student</strong>
+    <form method="get" class="row-flex flex-1 minw-260px">
+      <input class="input flex-1" list="stuList" id="stuSearch" placeholder="Type name, admission no. or mobile…" autocomplete="off">
       <input type="hidden" name="student_id" id="stuId">
       <datalist id="stuList">
         <?php foreach ($students as $x): ?><option data-id="<?= $x['id'] ?>" value="<?= e(student_name($x) . ' | ' . $x['admission_no'] . ' | ' . std_label($x['std_name'], $x['section']) . ($x['mobile'] ? ' | ' . $x['mobile'] : '')) ?>"></option><?php endforeach; ?>
@@ -63,7 +63,7 @@ require __DIR__ . '/includes/header.php';
 </div>
 
 <?php if ($done): ?>
-  <div class="alert alert-info row-flex" style="justify-content:space-between">
+  <div class="alert alert-info row-flex jc-space-between">
     <span><i class="bi bi-check-circle"></i> Payment saved. Print the receipt for the parent.</span>
     <a class="btn btn-primary btn-sm" href="receipt.php?id=<?= $done ?>" target="_blank"><i class="bi bi-printer"></i> Print Receipt</a>
   </div>
@@ -79,25 +79,25 @@ require __DIR__ . '/includes/header.php';
 <div class="grid g-3">
   <div class="card corner">
     <div class="card-body">
-      <div class="who" style="margin-bottom:14px">
-        <?php if ($s['photo']): ?><img class="thumb" style="width:56px;height:56px" src="<?= e($s['photo']) ?>"><?php else: ?><span class="thumb" style="width:56px;height:56px;font-size:20px"><?= e(strtoupper(substr($s['first_name'], 0, 1))) ?></span><?php endif; ?>
-        <div><strong style="font-size:16px"><?= e(student_name($s)) ?></strong><small><?= e($s['admission_no']) ?> · <?= e(std_label($s['std_name'], $s['section'])) ?></small></div>
+      <div class="who mb-14px">
+        <?php if ($s['photo']): ?><img class="thumb w-56px h-56px" src="<?= e($s['photo']) ?>"><?php else: ?><span class="thumb w-56px h-56px fs-20px"><?= e(strtoupper(substr($s['first_name'], 0, 1))) ?></span><?php endif; ?>
+        <div><strong class="fs-16px"><?= e(student_name($s)) ?></strong><small><?= e($s['admission_no']) ?> · <?= e(std_label($s['std_name'], $s['section'])) ?></small></div>
       </div>
       <dl class="kv">
         <dt>Father</dt><dd><?= e($s['father_name'] ?: '-') ?></dd>
         <dt>Mobile</dt><dd><?= e($s['mobile'] ?: '-') ?></dd>
         <dt>Roll No.</dt><dd><?= e($s['roll_no'] ?: '-') ?></dd>
       </dl>
-      <div class="summary-box" style="margin-top:16px">
+      <div class="summary-box mt-16px">
         <div><span>Net Fee</span><b><?= money($tot['amount'] - $tot['concession']) ?></b></div>
         <div><span>Paid</span><b class="text-green"><?= money($tot['paid']) ?></b></div>
-        <div style="flex-basis:100%"><span>Balance Due</span><b class="<?= $due > 0 ? 'text-red' : 'text-green' ?>" style="font-size:22px"><?= money($due) ?></b></div>
+        <div class="basis-100p"><span>Balance Due</span><b class="fs-22px <?= $due > 0 ? 'text-red' : 'text-green' ?>"><?= money($due) ?></b></div>
       </div>
-      <a href="student_view.php?id=<?= $sid ?>" class="btn btn-light btn-block btn-sm" style="margin-top:14px"><i class="bi bi-person"></i> View Profile / Concession</a>
+      <a href="student_view.php?id=<?= $sid ?>" class="btn btn-light btn-block btn-sm mt-14px"><i class="bi bi-person"></i> View Profile / Concession</a>
       <?php if ($recent): ?>
-        <div class="section-title" style="margin-top:18px">Recent Receipts</div>
+        <div class="section-title mt-18px">Recent Receipts</div>
         <?php foreach ($recent as $r): ?>
-          <div class="row-flex" style="justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line)">
+          <div class="row-flex jc-space-between p-7px-0 bb-1px-dashed-line">
             <span><a href="receipt.php?id=<?= $r['id'] ?>" target="_blank" class="fw"><?= e($r['receipt_no']) ?></a><br><small><?= fdate($r['payment_date']) ?> · <?= e($r['mode']) ?></small></span>
             <b><?= money($r['amount']) ?></b>
           </div>
@@ -109,7 +109,7 @@ require __DIR__ . '/includes/header.php';
   <div class="card span-2">
     <div class="card-head"><h3><i class="bi bi-wallet2"></i> Fee Collection</h3>
       <div class="row-flex">
-        <input class="input" type="number" step="0.01" min="0" id="quickAmt" placeholder="Enter total amount" style="width:180px">
+        <input class="input w-180px" type="number" step="0.01" min="0" id="quickAmt" placeholder="Enter total amount">
         <button type="button" class="btn btn-light btn-sm" onclick="allocate()">Auto Allocate</button>
         <button type="button" class="btn btn-light btn-sm" onclick="payAll()">Full Due</button>
       </div>
@@ -120,7 +120,7 @@ require __DIR__ . '/includes/header.php';
     <form method="post">
       <?= csrf() ?><input type="hidden" name="student_id" value="<?= $sid ?>">
       <div class="table-wrap"><table class="table">
-        <thead><tr><th>Fee Head</th><th class="text-right">Fee</th><th class="text-right">Concession</th><th class="text-right">Paid</th><th class="text-right">Due</th><th style="width:150px">Pay Now</th></tr></thead>
+        <thead><tr><th>Fee Head</th><th class="text-right">Fee</th><th class="text-right">Concession</th><th class="text-right">Paid</th><th class="text-right">Due</th><th class="w-150px">Pay Now</th></tr></thead>
         <tbody>
         <?php foreach ($ledger as $l): $d = round($l['amount'] - $l['concession'] - $l['paid'], 2); ?>
           <tr><td class="fw"><?= e($l['name']) ?></td>
@@ -131,7 +131,7 @@ require __DIR__ . '/includes/header.php';
             <td><input class="input text-right pay" type="number" step="0.01" min="0" max="<?= $d ?>" data-due="<?= $d ?>" name="pay[<?= $l['fee_head_id'] ?>]" placeholder="0.00" <?= $d <= 0 ? 'disabled' : '' ?>></td></tr>
         <?php endforeach; ?>
         </tbody>
-        <tfoot><tr><td colspan="5" class="text-right">Amount to Collect</td><td class="text-right" id="payTotal" style="font-size:16px;color:var(--primary-dark)">₹ 0.00</td></tr></tfoot>
+        <tfoot><tr><td colspan="5" class="text-right">Amount to Collect</td><td class="text-right fs-16px c-primary-dark" id="payTotal">₹ 0.00</td></tr></tfoot>
       </table></div>
       <div class="card-body grid g-4">
         <div><label>Payment Date</label><input class="input" type="date" name="payment_date" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>"></div>
@@ -139,7 +139,7 @@ require __DIR__ . '/includes/header.php';
         <div><label>Txn / Cheque Ref.</label><input class="input" name="reference" placeholder="UPI ID / Cheque No."></div>
         <div><label>Remarks</label><input class="input" name="remarks" placeholder="Optional"></div>
       </div>
-      <div class="card-body text-right" style="padding-top:0">
+      <div class="card-body text-right pt-0">
         <button class="btn btn-primary btn-lg" <?= $due <= 0 ? 'disabled' : '' ?>><i class="bi bi-check2-circle"></i> Collect &amp; Generate Receipt</button>
       </div>
     </form>

@@ -35,9 +35,10 @@ $menu = [
 <title><?= e($pageTitle) ?> · <?= e($co['name']) ?></title>
 <link rel="icon" href="<?= e(logo_url()) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/utilities.css">
 </head>
 <body>
 <script>if(localStorage.getItem("sb")==="1"&&innerWidth>860)document.body.classList.add("sb-collapsed");</script>

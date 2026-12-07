@@ -99,16 +99,16 @@ $sel = fn($k, $val) => (string)($s[$k] ?? '') === (string)$val ? 'selected' : ''
       <div class="card-head"><h3><i class="bi bi-camera"></i> Photo</h3></div>
       <div class="card-body text-center">
         <img id="photoPrev" class="profile-photo" src="<?= !empty($s['photo']) ? e($s['photo']) : 'assets/img/logo.svg' ?>">
-        <input class="input" type="file" name="photo" accept="image/*" data-preview="#photoPrev" style="margin-top:12px">
+        <input class="input mt-12px" type="file" name="photo" accept="image/*" data-preview="#photoPrev">
         <div class="hint">JPG / PNG, max 2 MB</div>
       </div>
     </div>
     <div class="card corner">
       <div class="card-body">
-        <p class="text-muted" style="margin-top:0">On save, the selected standard's fee set is assigned to this student automatically. You can give concession from the student's profile.</p>
+        <p class="text-muted mt-0">On save, the selected standard's fee set is assigned to this student automatically. You can give concession from the student's profile.</p>
         <button class="btn btn-primary btn-block"><i class="bi bi-check2-circle"></i> Save Student</button>
-        <button class="btn btn-light btn-block" name="collect" value="1" style="margin-top:8px"><i class="bi bi-wallet2"></i> Save &amp; Collect Fees</button>
-        <a href="students.php" class="btn btn-light btn-block" style="margin-top:8px">Cancel</a>
+        <button class="btn btn-light btn-block mt-8px" name="collect" value="1"><i class="bi bi-wallet2"></i> Save &amp; Collect Fees</button>
+        <a href="students.php" class="btn btn-light btn-block mt-8px">Cancel</a>
       </div>
     </div>
   </div>

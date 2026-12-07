@@ -28,11 +28,11 @@ $pageTitle = 'Dashboard';
 $active = 'dashboard';
 require __DIR__ . '/includes/header.php';
 ?>
-<div class="card corner" style="background:linear-gradient(120deg,#fff 55%,#fff4e6)">
-  <div class="card-body row-flex" style="justify-content:space-between;padding:22px 26px">
+<div class="card corner background-linear-gradient120degfff-55pfff4e6">
+  <div class="card-body row-flex jc-space-between p-22px-26px">
     <div>
-      <div class="text-muted" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Welcome back</div>
-      <h2 style="margin:2px 0 4px;font-size:22px"><?= e($_SESSION['uname']) ?> 👋</h2>
+      <div class="text-muted fs-12px ls-_12em tt-uppercase">Welcome back</div>
+      <h2 class="m-2px-0-4px fs-22px"><?= e($_SESSION['uname']) ?> 👋</h2>
       <span class="text-muted"><?= date('l, d F Y') ?> · Here is today's snapshot of <?= e(company()['name']) ?>.</span>
     </div>
     <div class="row-flex">
@@ -42,7 +42,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 </div>
 
-<div class="grid g-4" style="margin-bottom:20px">
+<div class="grid g-4 mb-20px">
   <div class="stat"><div class="ic ic-b"><i class="bi bi-people"></i></div><div><div class="lbl">Active Students</div><div class="num"><?= $students ?></div><small><?= $standardsCount ?> standards</small></div></div>
   <div class="stat"><div class="ic ic-o"><i class="bi bi-journal-text"></i></div><div><div class="lbl">Total Receivable</div><div class="num"><?= money($receivable) ?></div><small>Net of concession</small></div></div>
   <div class="stat"><div class="ic ic-g"><i class="bi bi-cash-coin"></i></div><div><div class="lbl">Collected</div><div class="num"><?= money($collected) ?></div><small><?= $pct ?>% of receivable</small></div></div>
@@ -54,12 +54,12 @@ require __DIR__ . '/includes/header.php';
     <div class="card-head"><h3><i class="bi bi-bar-chart"></i> Last 7 Days Collection</h3>
       <span class="text-muted">Today: <b class="fw"><?= money($today) ?></b> · This month: <b class="fw"><?= money($month) ?></b></span></div>
     <div class="card-body">
-      <div style="display:flex;align-items:flex-end;gap:14px;height:190px;padding-top:10px">
+      <div class="d-flex align-items-flex-end gap-14px h-190px pt-10px">
         <?php foreach ($days as [$lbl, $amt]): $h = $amt > 0 ? max(4, round($amt / $maxDay * 150)) : 4; ?>
-          <div style="flex:1;text-align:center">
-            <div style="font-size:11px;color:var(--muted);margin-bottom:4px"><?= $amt > 0 ? '₹' . number_format($amt) : '' ?></div>
-            <div title="<?= money($amt) ?>" style="height:<?= $h ?>px;border-radius:8px 8px 3px 3px;background:<?= $amt > 0 ? 'linear-gradient(180deg,#ffb347,#f7941d)' : '#f1f2f5' ?>"></div>
-            <div style="font-size:12px;margin-top:6px;color:var(--text)"><?= $lbl ?></div>
+          <div class="flex-1 ta-center">
+            <div class="fs-11px c-muted mb-4px"><?= $amt > 0 ? '₹' . number_format($amt) : '' ?></div>
+            <div title="<?= money($amt) ?>" class="bar <?= $amt > 0 ? 'bar-on' : '' ?>" data-h="<?= $h ?>"></div>
+            <div class="fs-12px mt-6px c-text"><?= $lbl ?></div>
           </div>
         <?php endforeach; ?>
       </div>
@@ -68,10 +68,10 @@ require __DIR__ . '/includes/header.php';
   <div class="card">
     <div class="card-head"><h3><i class="bi bi-pie-chart"></i> Collection Status</h3></div>
     <div class="card-body text-center">
-      <div style="width:150px;height:150px;border-radius:50%;margin:6px auto 14px;background:conic-gradient(var(--primary) <?= $pct * 3.6 ?>deg,#f1f2f5 0);display:grid;place-items:center">
-        <div style="width:112px;height:112px;border-radius:50%;background:#fff;display:grid;place-items:center"><div><b style="font-size:26px;color:var(--ink)"><?= $pct ?>%</b><br><small>collected</small></div></div>
+      <div class="donut" data-pct="<?= $pct ?>">
+        <div class="w-112px h-112px border-radius-50p background-fff d-grid place-items-center"><div><b class="fs-26px c-ink"><?= $pct ?>%</b><br><small>collected</small></div></div>
       </div>
-      <div class="row-flex" style="justify-content:center;gap:18px">
+      <div class="row-flex jc-center gap-18px">
         <span><span class="badge b-orange">●</span> Collected</span><span><span class="badge b-gray">●</span> Pending</span>
       </div>
     </div>

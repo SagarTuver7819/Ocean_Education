@@ -35,7 +35,7 @@ require __DIR__ . '/includes/header.php';
       <div><label>Academic Year</label><input class="input" name="academic_year" value="<?= e($c['academic_year']) ?>" placeholder="2026-27"></div>
       <div class="span-all"><label>Address</label><input class="input" name="address" value="<?= e($c['address']) ?>"></div>
       <div><label>City</label><input class="input" name="city" value="<?= e($c['city']) ?>"></div>
-      <div class="grid g-2" style="gap:12px">
+      <div class="grid g-2 gap-12px">
         <div><label>State</label><input class="input" name="state" value="<?= e($c['state']) ?>"></div>
         <div><label>Pincode</label><input class="input" name="pincode" value="<?= e($c['pincode']) ?>"></div>
       </div>
@@ -51,10 +51,10 @@ require __DIR__ . '/includes/header.php';
     <div class="card">
       <div class="card-head"><h3><i class="bi bi-image"></i> Logo</h3></div>
       <div class="card-body text-center">
-        <img id="logoPrev" src="<?= e(logo_url()) ?>" style="width:140px;height:140px;object-fit:contain;border:1px dashed var(--primary-line);border-radius:16px;padding:10px;background:#fffdf9">
-        <input class="input" type="file" name="logo" accept="image/*" data-preview="#logoPrev" style="margin-top:12px">
+        <img id="logoPrev" src="<?= e(logo_url()) ?>" class="logo-preview">
+        <input class="input mt-12px" type="file" name="logo" accept="image/*" data-preview="#logoPrev">
         <div class="hint">PNG / JPG, max 2 MB. Used on sidebar, login, receipts and letterhead.</div>
-        <?php if (!empty($c['logo'])): ?><label style="margin-top:10px;font-weight:400"><input type="checkbox" name="remove_logo"> Use default logo</label><?php endif; ?>
+        <?php if (!empty($c['logo'])): ?><label class="mt-10px fw-400"><input type="checkbox" name="remove_logo"> Use default logo</label><?php endif; ?>
       </div>
     </div>
     <div class="card">
@@ -62,7 +62,7 @@ require __DIR__ . '/includes/header.php';
       <div class="card-body">
         <label>Receipt No. Prefix</label><input class="input" name="receipt_prefix" value="<?= e($c['receipt_prefix']) ?>">
         <div class="hint">Example: <?= e(($c['receipt_prefix'] ?: 'OE') . '/' . date('Y') . '/0001') ?></div>
-        <label style="margin-top:12px">Letterhead Footer Text</label>
+        <label class="mt-12px">Letterhead Footer Text</label>
         <textarea class="input" name="letterhead_footer"><?= e($c['letterhead_footer']) ?></textarea>
       </div>
     </div>

@@ -44,11 +44,11 @@ require __DIR__ . '/includes/header.php';
   <div class="card corner">
     <div class="card-body text-center">
       <img class="profile-photo" src="<?= $s['photo'] ? e($s['photo']) : 'assets/img/logo.svg' ?>">
-      <h3 style="margin:10px 0 2px"><?= e(student_name($s)) ?></h3>
+      <h3 class="m-10px-0-2px"><?= e(student_name($s)) ?></h3>
       <span class="badge b-orange"><?= e($s['admission_no']) ?></span>
       <span class="badge b-blue"><?= e(std_label($s['std_name'], $s['section'])) ?></span>
       <?= $s['status'] ? '<span class="badge b-green">Active</span>' : '<span class="badge b-gray">Inactive</span>' ?>
-      <dl class="kv" style="text-align:left;margin-top:18px">
+      <dl class="kv ta-left mt-18px">
         <dt>Roll No.</dt><dd><?= e($s['roll_no'] ?: '-') ?></dd>
         <dt>Gender</dt><dd><?= e($s['gender'] ?: '-') ?></dd>
         <dt>Date of Birth</dt><dd><?= fdate($s['dob']) ?></dd>
@@ -61,7 +61,7 @@ require __DIR__ . '/includes/header.php';
         <dt>Aadhar</dt><dd><?= e($s['aadhar_no'] ?: '-') ?></dd>
         <dt>Address</dt><dd><?= e(trim(($s['address'] ?? '') . ' ' . ($s['city'] ?? '')) ?: '-') ?></dd>
       </dl>
-      <div class="row-flex" style="justify-content:center;margin-top:16px">
+      <div class="row-flex jc-center mt-16px">
         <a href="student_form.php?id=<?= $id ?>" class="btn btn-light btn-sm"><i class="bi bi-pencil"></i> Edit</a>
         <a href="fee_collect.php?student_id=<?= $id ?>" class="btn btn-primary btn-sm"><i class="bi bi-wallet2"></i> Collect Fees</a>
       </div>
@@ -69,7 +69,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 
   <div class="span-2">
-    <div class="summary-box" style="margin-bottom:18px">
+    <div class="summary-box mb-18px">
       <div><span>Total Fee</span><b><?= money($tot['amount']) ?></b></div>
       <div><span>Concession</span><b><?= money($tot['concession']) ?></b></div>
       <div><span>Paid</span><b class="text-green"><?= money($tot['paid']) ?></b></div>
@@ -83,7 +83,7 @@ require __DIR__ . '/includes/header.php';
       <form method="post">
         <?= csrf() ?><input type="hidden" name="action" value="fees">
         <div class="table-wrap"><table class="table">
-          <thead><tr><th>Fee Head</th><th style="width:150px">Amount</th><th style="width:150px">Concession</th><th class="text-right">Paid</th><th class="text-right">Due</th></tr></thead>
+          <thead><tr><th>Fee Head</th><th class="w-150px">Amount</th><th class="w-150px">Concession</th><th class="text-right">Paid</th><th class="text-right">Due</th></tr></thead>
           <tbody>
           <?php foreach ($ledger as $l): $d = $l['amount'] - $l['concession'] - $l['paid']; ?>
             <tr><td class="fw"><?= e($l['name']) ?></td>
@@ -96,14 +96,14 @@ require __DIR__ . '/includes/header.php';
           </tbody>
           <?php if ($ledger): ?><tfoot><tr><td>Total</td><td class="text-right"><?= money($tot['amount']) ?></td><td class="text-right"><?= money($tot['concession']) ?></td><td class="text-right"><?= money($tot['paid']) ?></td><td class="text-right"><?= money($due) ?></td></tr></tfoot><?php endif; ?>
         </table></div>
-        <?php if ($ledger): ?><div class="card-body text-right" style="padding-top:12px"><button class="btn btn-primary btn-sm"><i class="bi bi-check2"></i> Save Fee Changes</button></div><?php endif; ?>
+        <?php if ($ledger): ?><div class="card-body text-right pt-12px"><button class="btn btn-primary btn-sm"><i class="bi bi-check2"></i> Save Fee Changes</button></div><?php endif; ?>
       </form>
       <?php if ($otherHeads): ?>
-      <form method="post" class="card-body row-flex" style="border-top:1px dashed var(--line)">
+      <form method="post" class="card-body row-flex bt-1px-dashed-line">
         <?= csrf() ?><input type="hidden" name="action" value="add_head">
-        <strong style="color:var(--ink)">Add extra fee:</strong>
-        <select class="input" name="fee_head_id" style="width:200px"><?php foreach ($otherHeads as $h): ?><option value="<?= $h['id'] ?>"><?= e($h['name']) ?></option><?php endforeach; ?></select>
-        <input class="input" type="number" step="0.01" min="0" name="head_amount" placeholder="Amount" style="width:140px" required>
+        <strong class="c-ink">Add extra fee:</strong>
+        <select class="input w-200px" name="fee_head_id"><?php foreach ($otherHeads as $h): ?><option value="<?= $h['id'] ?>"><?= e($h['name']) ?></option><?php endforeach; ?></select>
+        <input class="input w-140px" type="number" step="0.01" min="0" name="head_amount" placeholder="Amount" required>
         <button class="btn btn-light btn-sm"><i class="bi bi-plus"></i> Add</button>
       </form>
       <?php endif; ?>

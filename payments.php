@@ -35,14 +35,14 @@ require __DIR__ . '/includes/header.php';
       <?php foreach (['Cash', 'UPI', 'Cheque', 'Bank Transfer', 'Card'] as $m): ?><option <?= $mode === $m ? 'selected' : '' ?>><?= $m ?></option><?php endforeach; ?></select></div>
     <div><label>Standard</label><select class="input" name="standard_id"><option value="">All</option>
       <?php foreach ($standards as $s): ?><option value="<?= $s['id'] ?>" <?= $std == $s['id'] ? 'selected' : '' ?>><?= e(std_label($s['name'], $s['section'])) ?></option><?php endforeach; ?></select></div>
-    <div style="align-self:flex-end" class="row-flex">
+    <div class="row-flex as-flex-end">
       <button class="btn btn-primary"><i class="bi bi-funnel"></i> Show</button>
       <button type="button" class="btn btn-light" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
     </div>
   </form>
 </div>
 
-<div class="grid g-4" style="margin-bottom:20px">
+<div class="grid g-4 mb-20px">
   <div class="stat"><div class="ic ic-o"><i class="bi bi-currency-rupee"></i></div><div><div class="lbl">Total Collected</div><div class="num"><?= money($total) ?></div></div></div>
   <div class="stat"><div class="ic ic-b"><i class="bi bi-receipt"></i></div><div><div class="lbl">Receipts</div><div class="num"><?= count($list) ?></div></div></div>
   <?php foreach (array_slice($byMode, 0, 2, true) as $m => $amt): ?>

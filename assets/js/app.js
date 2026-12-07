@@ -64,3 +64,8 @@ window.toast = function (type, msg, ms) {
     a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
   });
 })();
+
+// ===== Dynamic sizes from data attributes (no inline CSS in markup) =====
+document.querySelectorAll('[data-w]').forEach(function (el) { el.style.width = el.dataset.w + '%'; });
+document.querySelectorAll('[data-h]').forEach(function (el) { el.style.height = el.dataset.h + 'px'; });
+document.querySelectorAll('[data-pct]').forEach(function (el) { el.style.setProperty('--pct', el.dataset.pct); });

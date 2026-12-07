@@ -1,0 +1,106 @@
+/* ===== Utility classes (spacing, sizing, text) ===== */
+.align-items-flex-end{align-items:flex-end !important}
+.as-flex-end{align-self:flex-end !important}
+.background-fff{background:#fff !important}
+.background-linear-gradient120degfff-55pfff4e6{background:linear-gradient(120deg,#fff 55%,#fff4e6) !important}
+.basis-100p{flex-basis:100% !important}
+.bb-1px-dashed-line{border-bottom:1px dashed var(--line) !important}
+.border-radius-50p{border-radius:50% !important}
+.bt-1px-dashed-line{border-top:1px dashed var(--line) !important}
+.c-ink{color:var(--ink) !important}
+.c-muted{color:var(--muted) !important}
+.c-primary{color:var(--primary) !important}
+.c-primary-dark{color:var(--primary-dark) !important}
+.c-text{color:var(--text) !important}
+.d-flex{display:flex !important}
+.d-grid{display:grid !important}
+.d-inline-block{display:inline-block !important}
+.delay-0s{--d:0s}
+.delay-12s{--d:-12s}
+.delay-15s{--d:-15s}
+.delay-3s{--d:-3s}
+.delay-6s{--d:-6s}
+.delay-9s{--d:-9s}
+.flex-1{flex:1 !important}
+.fs-10px{font-size:10px !important}
+.fs-11px{font-size:11px !important}
+.fs-12px{font-size:12px !important}
+.fs-16px{font-size:16px !important}
+.fs-20px{font-size:20px !important}
+.fs-22px{font-size:22px !important}
+.fs-26px{font-size:26px !important}
+.fw-400{font-weight:400 !important}
+.gap-12px{gap:12px !important}
+.gap-14px{gap:14px !important}
+.gap-18px{gap:18px !important}
+.h-112px{height:112px !important}
+.h-190px{height:190px !important}
+.h-56px{height:56px !important}
+.jc-center{justify-content:center !important}
+.jc-flex-end{justify-content:flex-end !important}
+.jc-space-between{justify-content:space-between !important}
+.left-14p{left:14% !important}
+.left-17p{left:17% !important}
+.left-30p{left:30% !important}
+.left-5p{left:5% !important}
+.left-69p{left:69% !important}
+.left-7p{left:7% !important}
+.ls-_12em{letter-spacing:.12em !important}
+.ls-_15em{letter-spacing:.15em !important}
+.m-0{margin:0 !important}
+.m-0-0-24px{margin:0 0 24px !important}
+.m-10px-0-2px{margin:10px 0 2px !important}
+.m-2px-0-4px{margin:2px 0 4px !important}
+.maxw-220px{max-width:220px !important}
+.maxw-520px{max-width:520px !important}
+.mb-14px{margin-bottom:14px !important}
+.mb-18px{margin-bottom:18px !important}
+.mb-20px{margin-bottom:20px !important}
+.mb-4px{margin-bottom:4px !important}
+.minw-220px{min-width:220px !important}
+.minw-260px{min-width:260px !important}
+.mt-0{margin-top:0 !important}
+.mt-10px{margin-top:10px !important}
+.mt-12px{margin-top:12px !important}
+.mt-14px{margin-top:14px !important}
+.mt-16px{margin-top:16px !important}
+.mt-18px{margin-top:18px !important}
+.mt-6px{margin-top:6px !important}
+.mt-8px{margin-top:8px !important}
+.p-22px-26px{padding:22px 26px !important}
+.p-7px-0{padding:7px 0 !important}
+.place-items-center{place-items:center !important}
+.pos-relative{position:relative !important}
+.pt-0{padding-top:0 !important}
+.pt-10px{padding-top:10px !important}
+.pt-12px{padding-top:12px !important}
+.right-10p{right:10% !important}
+.right-21p{right:21% !important}
+.right-4p{right:4% !important}
+.right-9p{right:9% !important}
+.ta-center{text-align:center !important}
+.ta-left{text-align:left !important}
+.ta-right{text-align:right !important}
+.top-16p{top:16% !important}
+.top-19p{top:19% !important}
+.top-24p{top:24% !important}
+.top-28p{top:28% !important}
+.top-38p{top:38% !important}
+.top-45p{top:45% !important}
+.top-50p{top:50% !important}
+.top-58p{top:58% !important}
+.top-66p{top:66% !important}
+.top-6p{top:6% !important}
+.tt-uppercase{text-transform:uppercase !important}
+.w-112px{width:112px !important}
+.w-130px{width:130px !important}
+.w-140px{width:140px !important}
+.w-150px{width:150px !important}
+.w-160px{width:160px !important}
+.w-170px{width:170px !important}
+.w-180px{width:180px !important}
+.w-190px{width:190px !important}
+.w-200px{width:200px !important}
+.w-220px{width:220px !important}
+.w-50px{width:50px !important}
+.w-56px{width:56px !important}

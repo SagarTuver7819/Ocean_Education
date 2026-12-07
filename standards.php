@@ -33,18 +33,18 @@ require __DIR__ . '/includes/header.php';
 <div class="grid g-3">
   <div class="card">
     <div class="card-head"><h3><i class="bi bi-<?= $edit ? 'pencil-square' : 'plus-circle' ?>"></i> <?= $edit ? 'Edit Standard' : 'Add Standard' ?></h3></div>
-    <form method="post" class="card-body grid" style="gap:14px">
+    <form method="post" class="card-body grid gap-14px">
       <?= csrf() ?>
       <input type="hidden" name="action" value="save"><input type="hidden" name="id" value="<?= e($edit['id'] ?? '') ?>">
       <div><label>Standard Name <span class="req">*</span></label><input class="input" name="name" value="<?= e($edit['name'] ?? '') ?>" placeholder="e.g. Std 5" required></div>
-      <div class="grid g-2" style="gap:12px">
+      <div class="grid g-2 gap-12px">
         <div><label>Section / Division</label><input class="input" name="section" value="<?= e($edit['section'] ?? '') ?>" placeholder="A"></div>
         <div><label>Display Order</label><input class="input" type="number" name="sort_order" value="<?= e($edit['sort_order'] ?? count($list) + 1) ?>"></div>
       </div>
       <div><label>Status</label>
         <select class="input" name="status"><option value="1">Active</option><option value="0" <?= isset($edit) && !$edit['status'] ? 'selected' : '' ?>>Inactive</option></select>
       </div>
-      <div class="form-actions" style="margin:0">
+      <div class="form-actions m-0">
         <?php if ($edit): ?><a href="standards.php" class="btn btn-light">Cancel</a><?php endif; ?>
         <button class="btn btn-primary"><i class="bi bi-check2"></i> Save</button>
       </div>
@@ -54,7 +54,7 @@ require __DIR__ . '/includes/header.php';
   <div class="card span-2">
     <div class="card-head">
       <h3><i class="bi bi-diagram-3"></i> Standards (<?= count($list) ?>)</h3>
-      <input class="input" style="max-width:220px" placeholder="Search..." data-filter="#stdTable">
+      <input class="input maxw-220px" placeholder="Search..." data-filter="#stdTable">
     </div>
     <div class="table-wrap">
       <table class="table" id="stdTable">
